@@ -1,1 +1,392 @@
 <!doctype html><html><head><meta http-equiv="Content-type" content="text/html; charset=utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover"/><meta name="apple-mobile-web-app-capable" content="yes"/><script defer="defer" src="/hbui/index-a4f182116a64afbf2657.js"></script><link href="/hbui/index-9694a7298a901e20d2f8.css" rel="stylesheet"><link href="/hbui/menus-theme-1cbf519b33a90decf96e.css" rel="stylesheet"><link href="/hbui/gameplay-theme-73c7801c2b4664cb356a.css" rel="stylesheet"></head><body><div id="root"></div></body></html>
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>צמחים שעבר זמנם – סקר דעת קהל</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f0; color: #222; margin: 0; padding: 16px; line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #bbb; padding: 20px; }
+  h1 { font-size: 26px; margin: 0 0 12px; }
+  h2 { font-size: 20px; margin: 0 0 16px; }
+  p { margin: 0 0 12px; }
+  .meta { color: #555; font-size: 14px; margin-bottom: 12px; }
+  fieldset { border: 0; margin: 0 0 16px; padding: 0; }
+  label { display: block; border: 1px solid #999; padding: 10px; margin-bottom: 8px; cursor: pointer; background: #fafafa; }
+  input[type=radio] { margin-left: 8px; }
+  button { font-size: 16px; padding: 10px 20px; border: 1px solid #333; background: #2d6a2d; color: #fff; cursor: pointer; margin-left: 8px; }
+  button.secondary { background: #fff; color: #333; }
+  button:disabled { background: #ccc; color: #666; border-color: #aaa; cursor: not-allowed; }
+  .note { font-size: 14px; color: #555; margin-top: 12px; }
+  .hidden { display: none; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: right; font-size: 14px; }
+  th { background: #eee; }
+
+  /* גרף עוגה בעמוד המנהל */
+  .qblock { border-bottom: 1px solid #ddd; padding-bottom: 16px; margin-bottom: 16px; }
+  .pierow { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .pierow svg { flex: 0 0 auto; }
+  .legend { flex: 1 1 200px; list-style: none; margin: 0; padding: 0; }
+  .legend li { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 6px; }
+  .swatch { width: 14px; height: 14px; border: 1px solid #999; flex: 0 0 auto; display: inline-block; }
+  .legend .pct { color: #555; }
+
+  /* תמונת הדוגמה שמוצגת למשיבים */
+  #photoWrap { border: 1px solid #bbb; background: #efece4; padding: 10px; margin-bottom: 16px; text-align: center; }
+  #photoWrap img, #photoWrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  #photoWrap .caption { font-size: 13px; color: #666; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>צמחים שעבר זמנם</h1>
+
+  <!-- תמונת הדוגמה - קבועה, מוצגת בזמן המסך הפתיחה והשאלון -->
+  <div id="photoWrap">
+    <!--
+      כאן אפשר להחליף את איור ה-SVG בתצלום האמיתי מהפרויקט שלך, למשל:
+      <img src="photo1.jpg" alt="צמח שעבר זמנו">
+      האיור הנוכחי הוא המחשה זמנית בלבד.
+    -->
+    <svg viewBox="0 0 300 220" width="260" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="300" height="220" fill="#efece4"/>
+      <!-- עציץ -->
+      <path d="M110 190 L190 190 L180 215 L120 215 Z" fill="#8a5a3c"/>
+      <rect x="108" y="182" width="84" height="10" fill="#6e452c"/>
+      <!-- גבעול כפוף -->
+      <path d="M150 182 C150 150 110 140 95 110 C85 90 100 75 115 85" stroke="#8a7a52" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- פרח נובל כפוף כלפי מטה -->
+      <g transform="translate(115,85) rotate(25)">
+        <ellipse cx="0" cy="0" rx="22" ry="14" fill="#a68a5b"/>
+        <ellipse cx="-14" cy="-6" rx="14" ry="9" fill="#9c7e52" transform="rotate(-20)"/>
+        <ellipse cx="12" cy="-8" rx="14" ry="9" fill="#947650" transform="rotate(20)"/>
+        <ellipse cx="0" cy="10" rx="14" ry="9" fill="#8a6d49"/>
+        <circle cx="0" cy="0" r="6" fill="#5c4b2e"/>
+      </g>
+      <!-- עלים יבשים -->
+      <path d="M150 170 C130 160 118 165 108 178" stroke="#7c6a3f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M150 155 C170 148 182 155 188 168" stroke="#7c6a3f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="106" cy="180" rx="10" ry="5" fill="#8a7a46" transform="rotate(-20 106 180)"/>
+      <ellipse cx="190" cy="170" rx="10" ry="5" fill="#8a7a46" transform="rotate(15 190 170)"/>
+    </svg>
+    <p class="caption">דוגמה להמחשה: צמח שעבר זמנו (יבש / נובל). ניתן להסתכל בתמונה בזמן שאתם עונים על השאלון.</p>
+  </div>
+
+  <!-- מסך פתיחה -->
+  <section id="start">
+    <p>סקר דעת קהל קצר, במסגרת פרויקט צילום, על התגובות והרשמים של אנשים למראה צמחים שעבר זמנם (יבשים, נובלים, בשלכת).</p>
+    <p>
+      10 שאלות, בכל שאלה 4 אפשרויות תשובה. זהו סקר דעות ורשמים אישיים בלבד – אין תשובות נכונות או שגויות,
+      ואין צורך בידע מוקדם. אנא התבוננו בתמונה שלמעלה וענו לפי התחושה והדעה האישית שלכם.<br>
+      חובה לענות על כל שאלה כדי להמשיך. אי אפשר לדלג, לחזור אחורה, לשנות תשובה שכבר נשלחה או לצאת מהסקר באמצע.
+    </p>
+    <button type="button" id="startBtn">התחלת הסקר</button>
+  </section>
+
+  <!-- שאלה -->
+  <section id="quiz" class="hidden">
+    <div class="meta" id="progress"></div>
+    <form id="form">
+      <fieldset>
+        <h2 id="question"></h2>
+        <div id="options"></div>
+      </fieldset>
+      <button type="submit" id="nextBtn" disabled>הבא</button>
+      <p class="note">יש לבחור תשובה אחת כדי להמשיך.</p>
+    </form>
+  </section>
+
+  <!-- סיום -->
+  <section id="end" class="hidden">
+    <h2>תודה שהשתתפת/ה בסקר!</h2>
+    <p>תשובותיך נקלטו. אין "ציון" או תשובות נכונות – מדובר בסקר דעת קהל ורשמים אישיים בלבד.</p>
+    <button type="button" id="againBtn">סקר חדש (למשתתף/ת הבאה)</button>
+  </section>
+
+  <!-- אזור מנהל -->
+  <section id="admin" class="hidden">
+    <h2>אזור מנהל – תוצאות שנאספו</h2>
+    <p id="adminCount"></p>
+    <div id="adminTables"></div>
+    <button type="button" id="exportBtn">הורדת הנתונים (CSV)</button>
+    <button type="button" id="clearBtn" class="secondary">מחיקת כל הנתונים</button>
+    <button type="button" id="backBtn" class="secondary">חזרה למסך הפתיחה</button>
+  </section>
+</main>
+
+<script>
+var QUESTIONS = [
+  { q: "מה התחושה הראשונה שעולה בך למראה הצמח שבתמונה?",
+    a: ["עצב", "יש בו יופי דווקא בהתכלות שלו", "אדישות גמורה", "אי-נוחות או דחייה"] },
+  { q: "האם התמונה מעוררת בך בעיקר תחושה נעימה או לא נעימה?",
+    a: ["נעימה מאוד", "נעימה במידה מסוימת", "לא נעימה במידה מסוימת", "לא נעימה כלל"] },
+  { q: "האם היית מגדיר/ה את הצמח שבתמונה כ\"יפה\", למרות (או בגלל) שהוא יבש ונובל?",
+    a: ["בהחלט כן", "יש בו יופי מסוים", "לא ממש", "בהחלט לא"] },
+  { q: "אם היה לך בבית צמח שמתחיל לנבול, מה היית עושה קודם כל?",
+    a: ["מנסה להחיות אותו (השקיה, הזנה, שינוי מיקום)", "גוזם/ת את החלקים הנבולים ומשאיר/ה את השאר", "מחליף/ה אותו בצמח חדש", "משאיר/ה אותו כמו שהוא, בלי להתערב"] },
+  { q: "אם קיבלת זר פרחים במתנה והוא התחיל לנבול, איך היית מתמודד/ת עם זה?",
+    a: ["מנסה להאריך את חייו (חיתוך גבעולים, החלפת מים)", "מייבש/ת אותו כדי לשמור עליו כזיכרון", "זורק/ת אותו מיד", "ממשיך/ה איתו כרגיל עד שהוא נעלם לגמרי"] },
+  { q: "אם נתקלת בצמח ציבורי (בגינה, ברחוב) שנראה מוזנח ושעבר זמנו, מה היית עושה?",
+    a: ["מדווח/ת לרשות המקומית או לאחראי", "מטפל/ת בו בעצמי במידת האפשר", "מצלם/ת אותו כדי להעלות מודעות לנושא", "לא עושה דבר, זה לא באחריותי"] },
+  { q: "כשצמח הבית שלך מגיע לסוף דרכו, מה את/ה עושה בדרך כלל?",
+    a: ["מנסה שוב ושוב להחיות אותו לפני שמוותר/ת", "מוותר/ת ומחליף/ה אותו בחדש", "משתמש/ת בחלקיו (זרעים, ייבוש, קומפוסט)", "משאיר/ה אותו כמו שהוא לאורך זמן"] },
+  { q: "כמה זמן ומאמץ היית מוכן/ה להשקיע כדי לשפר את מצבו של צמח שעבר את שיא פריחתו?",
+    a: ["הרבה – זה חשוב לי", "קצת, אם זה לא דורש מאמץ מיוחד", "כמעט בכלל", "לא הייתי משקיע/ה בזה בכלל"] },
+  { q: "לדעתך, מי צריך לשאת באחריות העיקרית לטפל בצמחים שעבר זמנם במרחב הציבורי?",
+    a: ["הרשות המקומית", "כל אדם באופן אישי", "ארגוני סביבה וגנים בוטניים", "אף אחד – זהו תהליך טבעי שלא צריך למנוע"] },
+  { q: "עד כמה את/ה מרגיש/ה שיש לך הידע או היכולת להחיות צמח שנמצא במצב כזה?",
+    a: ["בהחלט כן, יש לי ניסיון בכך", "יש לי מושג כללי בלבד", "אין לי מושג איך לעשות את זה", "זה לא מעניין אותי לדעת"] }
+];
+
+var KEY = "plantsSurveyState";
+var DATA_KEY = "plantsSurveySubmissions";
+var ADMIN_CODE = "4817"; // קוד גישה לאזור המנהל - ניתן לשנות כאן
+var state = null; // { i: מספר שאלה נוכחית, ans: [תשובות], done: boolean }
+
+var elPhoto = document.getElementById("photoWrap");
+var elStart = document.getElementById("start");
+var elQuiz = document.getElementById("quiz");
+var elEnd = document.getElementById("end");
+var elAdmin = document.getElementById("admin");
+var elForm = document.getElementById("form");
+var elNext = document.getElementById("nextBtn");
+
+function save() { sessionStorage.setItem(KEY, JSON.stringify(state)); }
+
+function show(section) {
+  [elStart, elQuiz, elEnd, elAdmin].forEach(function (s) { s.className = "hidden"; });
+  section.className = "";
+  // התמונה מוצגת רק במסך הפתיחה ובזמן מענה על השאלות
+  elPhoto.className = (section === elStart || section === elQuiz) ? "" : "hidden";
+}
+
+function renderQuestion() {
+  var item = QUESTIONS[state.i];
+  document.getElementById("progress").textContent = "שאלה " + (state.i + 1) + " מתוך " + QUESTIONS.length;
+  document.getElementById("question").textContent = item.q;
+  var box = document.getElementById("options");
+  box.innerHTML = "";
+  item.a.forEach(function (text, idx) {
+    var label = document.createElement("label");
+    var input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.value = idx;
+    input.addEventListener("change", function () { elNext.disabled = false; });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(text));
+    box.appendChild(label);
+  });
+  elNext.disabled = true;
+  elNext.textContent = state.i === QUESTIONS.length - 1 ? "סיום הסקר" : "הבא";
+  show(elQuiz);
+}
+
+function submitResponse() {
+  var all = [];
+  try { all = JSON.parse(localStorage.getItem(DATA_KEY)) || []; } catch (e) { all = []; }
+  all.push({ t: new Date().toISOString(), ans: state.ans });
+  localStorage.setItem(DATA_KEY, JSON.stringify(all));
+}
+
+function render() {
+  if (!state) { show(elStart); }
+  else if (state.done) { show(elEnd); }
+  else { renderQuestion(); }
+}
+
+// חסימת יציאה באמצע הסקר
+function inProgress() { return state && !state.done; }
+
+window.addEventListener("beforeunload", function (ev) {
+  if (inProgress()) { ev.preventDefault(); ev.returnValue = ""; }
+});
+
+// חסימת כפתור "אחורה" של הדפדפן
+history.pushState(null, "", location.href);
+window.addEventListener("popstate", function () {
+  history.pushState(null, "", location.href);
+  if (inProgress()) { alert("אי אפשר לחזור אחורה או לצאת באמצע הסקר. יש לענות על כל השאלות."); }
+});
+
+document.getElementById("startBtn").addEventListener("click", function () {
+  state = { i: 0, ans: [], done: false };
+  save();
+  render();
+});
+
+elForm.addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  var chosen = elForm.querySelector("input[name=answer]:checked");
+  if (!chosen) { return; } // חובה לבחור תשובה
+  state.ans[state.i] = parseInt(chosen.value, 10);
+  if (state.i === QUESTIONS.length - 1) {
+    state.done = true;
+    submitResponse();
+  } else {
+    state.i++;
+  }
+  save();
+  render();
+});
+
+document.getElementById("againBtn").addEventListener("click", function () {
+  sessionStorage.removeItem(KEY);
+  state = null;
+  render();
+});
+
+// --- אזור מנהל: גרף עוגה לכל שאלה ---
+var PIE_COLORS = ["#2d6a2d", "#7a9d54", "#c9a227", "#9c4f4f"];
+
+function pieSvg(counts) {
+  var size = 150, r = 65, cx = size / 2, cy = size / 2;
+  var total = counts[0] + counts[1] + counts[2] + counts[3];
+  if (total === 0) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#e8e6df" stroke="#ccc" stroke-width="1"/>' +
+      '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" font-size="12" fill="#888">אין נתונים</text></svg>';
+  }
+  var positive = [];
+  counts.forEach(function (c, i) { if (c > 0) positive.push(i); });
+  if (positive.length === 1) {
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + PIE_COLORS[positive[0]] + '"/></svg>';
+  }
+  var paths = "";
+  var angle = -90; // מתחילים מלמעלה
+  counts.forEach(function (c, i) {
+    if (c <= 0) return;
+    var sweep = (c / total) * 360;
+    var end = angle + sweep;
+    var large = sweep > 180 ? 1 : 0;
+    var x1 = cx + r * Math.cos(angle * Math.PI / 180);
+    var y1 = cy + r * Math.sin(angle * Math.PI / 180);
+    var x2 = cx + r * Math.cos(end * Math.PI / 180);
+    var y2 = cy + r * Math.sin(end * Math.PI / 180);
+    paths += '<path d="M' + cx + ',' + cy + ' L' + x1.toFixed(2) + ',' + y1.toFixed(2) +
+      ' A' + r + ',' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(2) + ',' + y2.toFixed(2) +
+      ' Z" fill="' + PIE_COLORS[i] + '" stroke="#fff" stroke-width="1"/>';
+    angle = end;
+  });
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' + paths + '</svg>';
+}
+
+function renderAdmin() {
+  var all = [];
+  try { all = JSON.parse(localStorage.getItem(DATA_KEY)) || []; } catch (e) { all = []; }
+  document.getElementById("adminCount").textContent = "סה\"כ משיבים שהשלימו את הסקר: " + all.length;
+  var wrap = document.getElementById("adminTables");
+  wrap.innerHTML = "";
+  QUESTIONS.forEach(function (item, qi) {
+    var counts = [0, 0, 0, 0];
+    all.forEach(function (resp) {
+      var v = resp.ans[qi];
+      if (v >= 0 && v <= 3) counts[v]++;
+    });
+
+    var block = document.createElement("div");
+    block.className = "qblock";
+
+    var h = document.createElement("h2");
+    h.style.fontSize = "16px";
+    h.textContent = (qi + 1) + ". " + item.q;
+    block.appendChild(h);
+
+    var row = document.createElement("div");
+    row.className = "pierow";
+
+    var pieHolder = document.createElement("div");
+    pieHolder.innerHTML = pieSvg(counts); // תוכן SVG נבנה מנתונים מספריים בלבד, לא מטקסט חיצוני
+    row.appendChild(pieHolder);
+
+    var legend = document.createElement("ul");
+    legend.className = "legend";
+    item.a.forEach(function (text, idx) {
+      var li = document.createElement("li");
+      var sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = PIE_COLORS[idx];
+      var label = document.createElement("span");
+      label.textContent = text;
+      var pct = document.createElement("span");
+      pct.className = "pct";
+      pct.textContent = counts[idx] + " (" + (all.length ? Math.round(counts[idx] / all.length * 100) : 0) + "%)";
+      li.appendChild(sw);
+      li.appendChild(label);
+      li.appendChild(pct);
+      legend.appendChild(li);
+    });
+    row.appendChild(legend);
+
+    block.appendChild(row);
+    wrap.appendChild(block);
+  });
+}
+
+// אזור המנהל אינו מקושר משום מקום בעמוד - נגיש רק דרך קישור נפרד וסודי (עם #admin בסוף הכתובת),
+// ורק לאחר הזנת קוד הגישה למטה.
+function isAdminRoute() {
+  return location.hash.replace("#", "").toLowerCase() === "admin";
+}
+
+function tryEnterAdmin() {
+  if (inProgress()) { return; } // לא ניתן לגשת למנהל באמצע סקר פעיל
+  var allowed = false;
+  if (sessionStorage.getItem("adminUnlocked") === "1") {
+    allowed = true;
+  } else {
+    var code = window.prompt("קוד גישה לאזור המנהל:");
+    if (code === ADMIN_CODE) {
+      sessionStorage.setItem("adminUnlocked", "1");
+      allowed = true;
+    } else if (code !== null) {
+      alert("קוד גישה שגוי.");
+    }
+  }
+  if (allowed) {
+    renderAdmin();
+    show(elAdmin);
+  }
+}
+
+document.getElementById("backBtn").addEventListener("click", function () {
+  if (history.replaceState) { history.replaceState(null, "", location.pathname + location.search); }
+  render();
+});
+
+document.getElementById("exportBtn").addEventListener("click", function () {
+  var all = [];
+  try { all = JSON.parse(localStorage.getItem(DATA_KEY)) || []; } catch (e) { all = []; }
+  var header = ["timestamp"].concat(QUESTIONS.map(function (_, i) { return "q" + (i + 1); }));
+  var rows = [header.join(",")];
+  all.forEach(function (resp) {
+    var row = [resp.t].concat(resp.ans.map(function (v) { return v + 1; })); // 1-4 ולא 0-3
+    rows.push(row.join(","));
+  });
+  var csv = "﻿" + rows.join("\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "plants_survey_results.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("clearBtn").addEventListener("click", function () {
+  if (confirm("למחוק את כל התוצאות שנאספו? פעולה זו אינה הפיכה.")) {
+    localStorage.removeItem(DATA_KEY);
+    renderAdmin();
+  }
+});
+
+// המשך מאותה שאלה אחרי רענון (אי אפשר לשנות תשובות שכבר נשלחו)
+try { state = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { state = null; }
+render();
+if (isAdminRoute()) { tryEnterAdmin(); }
+</script>
+</body>
+</html>
